@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دار الشباب الشبيبة - مخيم السلامة المرورية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --text-main: #0b2239;
+      --text-muted: #294663;
+      --red-accent: #d91c24;
+      --red-dark: #990f15;
+      --green-accent: #1b8a2f;
+      --green-dark: #105a1e;
+      --blue-accent: #1368b8;
+      --blue-dark: #0a3f75;
+      --purple-accent: #6c278f;
+      --purple-dark: #43135c;
+      --shadow-card: 0 14px 30px rgba(3, 18, 38, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background:url('remove-every-piece.jpg') center top / cover no-repeat;
+      min-height: 100vh;
+      color: var(--text-main);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .tech-grid {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.22;
+      background-image:
+        linear-gradient(to right, rgba(140, 215, 255, 0.16) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(140, 215, 255, 0.16) 1px, transparent 1px);
+      background-size: 46px 46px;
+    }
+
+    .tech-rings {
+      position: fixed;
+      top: -120px;
+      right: 12%;
+      width: 680px;
+      height: 680px;
+      border-radius: 50%;
+      border: 1px solid rgba(154, 224, 255, 0.22);
+      box-shadow:
+        0 0 0 42px rgba(154, 224, 255, 0.05),
+        0 0 0 95px rgba(154, 224, 255, 0.04),
+        inset 0 0 60px rgba(72, 184, 245, 0.12);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .top-ribbon {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 440px;
+      height: 220px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .poster-wrapper {
+      position: relative;
+      z-index: 3;
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 20px 10px 150px;
+    }
+
+    .poster-header {
+      display: grid;
+      grid-template-columns: 160px 1fr 290px;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .emblem-box {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+    }
+
+    .main-title-block {
+      text-align: center;
+    }
+
+    .main-title {
+      font-size: clamp(2.1rem, 4vw, 3.55rem);
+      font-weight: 900;
+      color: #ffffff;
+      text-shadow:
+        0 4px 14px rgba(0, 0, 0, 0.45),
+        0 0 28px rgba(74, 193, 255, 0.25);
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+    }
+
+    .title-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .title-divider::before,
+    .title-divider::after {
+      content: "";
+      height: 2px;
+      width: 150px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8));
+    }
+
+    .title-divider span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 10px #ffffff;
+    }
+
+    .ministry-box {
+      text-align: center;
+      color: #ffffff;
+      border-right: 2px solid rgba(255, 255, 255, 0.55);
+      padding-right: 2px;
+      line-height: 1.25;
+    }
+
+    .ministry-box .line-1 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .ministry-box .line-2 {
+      font-size: 1.18rem;
+      font-weight: 800;
+    }
+
+    .ministry-box .line-3 {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: #dcefff;
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      align-items: start;
+    }
+
+    .day-column {
+      background: var(--card-bg);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .day-header {
+      color: #ffffff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .day-header-text {
+      text-align: center;
+      flex: 1;
+    }
+
+    .day-name {
+      font-size: 1.55rem;
+      font-weight: 900;
+      line-height: 1.15;
+    }
+
+    .day-date {
+      font-size: 1.25rem;
+      font-weight: 800;
+      opacity: 0.96;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .day-red .day-header {
+      background: linear-gradient(135deg, var(--red-accent), var(--red-dark));
+    }
+
+    .day-green .day-header {
+      background: linear-gradient(135deg, var(--green-accent), var(--green-dark));
+    }
+
+    .day-blue .day-header {
+      background: linear-gradient(135deg, var(--blue-accent), var(--blue-dark));
+    }
+
+    .day-purple .day-header {
+      background: linear-gradient(135deg, var(--purple-accent), var(--purple-dark));
+    }
+
+    .day-body {
+      padding: 14px 12px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .slot {
+      display: grid;
+      grid-template-columns: 62px 1fr;
+      align-items: start;
+      gap: 10px;
+    }
+
+    .time-badge {
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 0.95rem;
+      border-radius: 999px;
+      padding: 3px 0;
+      text-align: center;
+      direction: ltr;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.16);
+      margin-top: 2px;
+    }
+
+    .day-red .time-badge { background: var(--red-accent); }
+    .day-green .time-badge { background: var(--green-accent); }
+    .day-blue .time-badge { background: var(--blue-accent); }
+    .day-purple .time-badge { background: var(--purple-accent); }
+
+    .slot-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.38;
+    }
+
+    .sub-list {
+      list-style: none;
+      margin-top: 4px;
+      padding-right: 4px;
+    }
+
+    .sub-list li {
+      position: relative;
+      padding-right: 14px;
+      font-size: 0.87rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      line-height: 1.38;
+      margin-bottom: 2px;
+    }
+
+    .sub-list li::before {
+      content: "•";
+      position: absolute;
+      right: 0;
+      top: -1px;
+      font-size: 1.05rem;
+      font-weight: 900;
+    }
+
+    .day-red .sub-list li::before { color: var(--red-accent); }
+    .day-green .sub-list li::before { color: var(--green-accent); }
+    .day-blue .sub-list li::before { color: var(--blue-accent); }
+    .day-purple .sub-list li::before { color: var(--purple-accent); }
+
+    .welcome-box {
+      background: #dcefd6;
+      border: 1.5px solid #9fd092;
+      border-radius: 14px;
+      padding: 9px 10px;
+      text-align: center;
+      margin: 2px 0;
+    }
+
+    .welcome-box .welcome-heading {
+      font-size: 0.95rem;
+      font-weight: 900;
+      color: #125820;
+      margin-bottom: 3px;
+    }
+
+    .welcome-box .welcome-names {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #183d20;
+      line-height: 1.4;
+    }
+
+    .campaign-bubble-card {
+      margin-top: 14px;
+      background: #ffffff;
+      border: 4px solid #1677c9;
+      border-radius: 26px;
+      padding: 18px 14px;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(11, 56, 102, 0.16);
+      position: relative;
+    }
+
+    .campaign-bubble-card::after {
+      content: "";
+      position: absolute;
+      bottom: -16px;
+      left: 28px;
+      width: 28px;
+      height: 28px;
+      background: #ffffff;
+      border-right: 4px solid #1677c9;
+      border-bottom: 4px solid #1677c9;
+      transform: rotate(45deg);
+    }
+
+    .bubble-line-1 {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #0b4b88;
+      line-height: 1.25;
+    }
+
+    .bubble-line-2 {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: #072f59;
+      line-height: 1.25;
+    }
+
+    .bubble-line-3 {
+      font-size: 1.72rem;
+      font-weight: 900;
+      color: var(--red-accent);
+      line-height: 1.25;
+      margin-top: 2px;
+    }
+
+    .bottom-scenery {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 132px;
+      z-index: 4;
+      pointer-events: none;
+    }
+
+    .bottom-ribbon-bar {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(640px, 78vw);
+      height: 54px;
+      background: linear-gradient(90deg, #8e0b11 0%, var(--red-accent) 22%, #e6222b 50%, var(--red-accent) 78%, #8e0b11 100%);
+      border: 2.5px solid #ffffff;
+      border-radius: 10px;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+    }
+
+    .bottom-slogan {
+      color: #ffffff;
+      font-size: clamp(1.1rem, 2.2vw, 1.75rem);
+      font-weight: 900;
+      text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+      white-space: nowrap;
+    }
+
+    .sponsors-section {
+      margin-top: 28px;
+      text-align: center;
+    }
+
+    .sponsors-title {
+      margin-bottom: 12px;
+      color: #ffffff;
+      font-size: 1.4rem;
+      font-weight: 900;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    .sponsors-list {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      list-style: none;
+    }
+
+    .sponsors-list li {
+      padding: 8px 20px;
+      color: var(--blue-dark);
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(3, 18, 38, 0.25);
+      font-size: 1.05rem;
+      font-weight: 800;
+    }
+
+    .safety-badges {
+      position: fixed;
+      bottom: 12px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      z-index: 6;
+    }
+
+    @media (max-width: 1180px) {
+      .days-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .poster-header {
+        grid-template-columns: 120px 1fr 240px;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .poster-header {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .ministry-box {
+        border-right: none;
+        border-top: 2px solid rgba(255, 255, 255, 0.45);
+        padding-right: 0;
+        padding-top: 10px;
+      }
+      .days-grid {
+        grid-template-columns: 1fr;
+      }
+      .safety-badges {
+        display: none;
+      }
+    }
+
+    @media screen and (min-width: 900px) {
+      body.screen-fit {
+        height: 100vh;
+        min-height: 0;
+        overflow: hidden;
+      }
+
+      body.screen-fit .tech-grid,
+      body.screen-fit .tech-rings,
+      body.screen-fit .top-ribbon,
+      body.screen-fit .bottom-scenery,
+      body.screen-fit .safety-badges {
+        display: none;
+      }
+
+      body.screen-fit .poster-wrapper {
+        width: 1400px;
+        max-width: none;
+        margin: 0 auto;
+        padding: 8px 10px;
+      }
+
+      body.screen-fit .poster-header {
+        grid-template-columns: 190px 1fr 100px;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      body.screen-fit .emblem-box img {
+        width: 76px;
+        height: 76px;
+      }
+
+      body.screen-fit .main-title {
+        font-size: 2rem;
+      }
+
+      body.screen-fit .days-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      body.screen-fit .day-column {
+        border-radius: 10px;
+      }
+
+      body.screen-fit .day-header {
+        padding: 7px;
+      }
+
+      body.screen-fit .day-header svg {
+        width: 26px;
+        height: 26px;
+      }
+
+      body.screen-fit .day-name {
+        font-size: 1.1rem;
+      }
+
+      body.screen-fit .day-date {
+        font-size: 0.95rem;
+      }
+
+      body.screen-fit .day-body {
+        padding: 7px;
+        gap: 5px;
+      }
+
+      body.screen-fit .slot {
+        grid-template-columns: 54px 1fr;
+        gap: 5px;
+      }
+
+      body.screen-fit .time-badge {
+        padding: 2px 0;
+        font-size: 0.8rem;
+      }
+
+      body.screen-fit .slot-title {
+        font-size: 0.88rem;
+        line-height: 1.22;
+      }
+
+      body.screen-fit .sub-list li {
+        font-size: 0.78rem;
+        line-height: 1.22;
+        margin-bottom: 1px;
+      }
+
+      body.screen-fit .welcome-box {
+        padding: 5px;
+      }
+
+      body.screen-fit .welcome-box .welcome-heading {
+        font-size: 0.82rem;
+      }
+
+      body.screen-fit .welcome-box .welcome-names {
+        font-size: 0.72rem;
+      }
+
+      body.screen-fit .campaign-bubble-card {
+        margin-top: 7px;
+        padding: 8px;
+        border-width: 2px;
+        border-radius: 12px;
+      }
+
+      body.screen-fit .campaign-bubble-card::after {
+        display: none;
+      }
+
+      body.screen-fit .bubble-line-1,
+      body.screen-fit .bubble-line-2,
+      body.screen-fit .bubble-line-3 {
+        font-size: 1.05rem;
+      }
+
+      body.screen-fit .sponsors-section {
+        margin-top: 8px;
+      }
+
+      body.screen-fit .sponsors-title {
+        margin-bottom: 4px;
+        font-size: 1rem;
+      }
+
+      body.screen-fit .sponsors-list {
+        gap: 6px;
+      }
+
+      body.screen-fit .sponsors-list li {
+        padding: 3px 10px;
+        font-size: 0.78rem;
+      }
+    }
+
+    @page {
+      size: A4 landscape;
+      margin: 5mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      html,
+      body {
+        width: 1400px;
+        min-height: 0;
+        margin: 0;
+      }
+
+      body {
+        zoom: 0.77;
+        overflow: visible;
+        background: #ffffff;
+      }
+
+      .tech-grid,
+      .tech-rings,
+      .top-ribbon,
+      .bottom-scenery,
+      .safety-badges {
+        display: none;
+      }
+
+      .poster-wrapper {
+        width: 1400px;
+        max-width: none;
+        margin: 0;
+        padding: 8px 10px 0;
+        zoom: 1 !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      .poster-header {
+        grid-template-columns: 190px 1fr 100px;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      .emblem-box img {
+        width: 76px;
+        height: 76px;
+      }
+
+      .main-title {
+        color: var(--text-main);
+        font-size: 2rem;
+        text-shadow: none;
+      }
+
+      .ministry-box {
+        color: var(--text-main);
+        border-color: #9aa8b5;
+      }
+
+      .ministry-box .line-3 {
+        color: var(--text-muted);
+      }
+
+      .days-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .day-column {
+        border: 1px solid #b7c1ca;
+        border-radius: 10px;
+        box-shadow: none;
+      }
+
+      .day-header {
+        padding: 7px;
+        background: #eef2f5 !important;
+        color: var(--text-main);
+      }
+
+      .day-header svg {
+        display: none;
+      }
+
+      .day-name {
+        font-size: 1.1rem;
+      }
+
+      .day-date {
+        font-size: 0.95rem;
+      }
+
+      .day-body {
+        padding: 7px;
+        gap: 5px;
+      }
+
+      .slot {
+        grid-template-columns: 54px 1fr;
+        gap: 5px;
+      }
+
+      .time-badge {
+        padding: 2px 0;
+        box-shadow: none;
+        border: 1px solid currentColor;
+        background: transparent !important;
+      }
+
+      .day-red .time-badge { color: var(--red-dark); }
+      .day-green .time-badge { color: var(--green-dark); }
+      .day-blue .time-badge { color: var(--blue-dark); }
+      .day-purple .time-badge { color: var(--purple-dark); }
+
+      .slot-title {
+        font-size: 0.88rem;
+        line-height: 1.22;
+      }
+
+      .sub-list li {
+        font-size: 0.78rem;
+        line-height: 1.22;
+        margin-bottom: 1px;
+      }
+
+      .welcome-box {
+        padding: 5px;
+      }
+
+      .welcome-box .welcome-heading {
+        font-size: 0.82rem;
+      }
+
+      .welcome-box .welcome-names {
+        font-size: 0.72rem;
+      }
+
+      .campaign-bubble-card {
+        margin-top: 7px;
+        padding: 8px;
+        border-width: 2px;
+        border-radius: 12px;
+        box-shadow: none;
+      }
+
+      .campaign-bubble-card::after {
+        display: none;
+      }
+
+      .bubble-line-1,
+      .bubble-line-2,
+      .bubble-line-3 {
+        font-size: 1.05rem;
+      }
+
+      .sponsors-section {
+        margin-top: 8px;
+      }
+
+      .sponsors-title {
+        margin-bottom: 4px;
+        color: var(--text-main);
+        font-size: 1rem;
+        text-shadow: none;
+      }
+
+      .sponsors-list {
+        gap: 6px;
+      }
+
+      .sponsors-list li {
+        padding: 3px 10px;
+        box-shadow: none;
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="tech-grid"></div>
+  <div class="tech-rings"></div>
+
+  <svg class="top-ribbon" viewBox="0 0 440 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <polygon points="0,0 410,0 245,140 0,140" fill="#ffffff" opacity="0.92" />
+    <polygon points="0,0 355,0 175,168 0,168" fill="#d91c24" />
+    <polygon points="0,0 250,0 75,195 0,195" fill="#0d4e8a" />
+  </svg>
+
+  <div class="poster-wrapper">
+    <header class="poster-header">
+      <div class="ministry-box">
+        <div class="line-1">الجمهورية التونسية</div>
+        <div class="line-2">وزارة الشباب والرياضة</div>
+        <div class="line-3">المندوبية الجهوية للشباب والرياضة بقفصة</div>
+      </div>
+     
+
+      <div class="main-title-block">
+        <h1 class="main-title">دار الشباب الشبيبة</h1>
+        <h2 class="main-title">مخيم السلامة المرورية</h2>
+        <div class="title-divider"><span></span></div>
+      </div>
+
+    <div class="emblem-box" aria-label="شعار المخيم">
+        <img src="logo.PNG" width="118" height="118" alt="شعار المخيم" />
+      </div>
+    </header>
+
+    <main class="days-grid">
+      <!-- اليوم الأول -->
+      <section class="day-column day-red">
+        <div class="day-header">
+          <div class="day-header-text">
+            <div class="day-name">اليوم الأول</div>
+            <div class="day-date">17/12/2026</div>
+          </div>
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="3" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+            <circle cx="8" cy="14" r="1" fill="#fff" />
+            <circle cx="12" cy="14" r="1" fill="#fff" />
+            <circle cx="16" cy="14" r="1" fill="#fff" />
+            <circle cx="8" cy="18" r="1" fill="#fff" />
+            <circle cx="12" cy="18" r="1" fill="#fff" />
+          </svg>
+        </div>
+
+        <div class="day-body">
+          <div class="slot">
+            <span class="time-badge">13:00</span>
+            <div>
+              <div class="slot-title">التنشيط الجماهيري:</div>
+              <ul class="sub-list">
+                <li>عرض الدمى العملاقة وتنشيط إذاعي.</li>
+                <li>حملة تحسيسية حول السلامة المرورية على الطريق الوطنية عدد 3.</li>
+                <li>خيمة التراث مع عرض الأزياء التقليدية.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="slot">
+            <span class="time-badge">14:00</span>
+            <div class="slot-title">استقبال الشباب المشارك من الجهات.</div>
+          </div>
+
+          <div class="slot">
+            <span class="time-badge">15:30</span>
+            <div class="slot-title">التوجه نحو دار الشباب الشبيبة عبر المسلك المروري الفرعي.</div>
+          </div>
+
+          <div class="slot">
+            <span class="time-badge">16:30</span>
+            <div>
+              <div class="slot-title">فقرة نصب الخيام.</div>
+              <ul class="sub-list">
+                <li>توزيع المشاركين حسب النوع الإجتماعي والولايات.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="slot">
+            <span class="time-badge">19:00</span>
+            <div class="slot-title">عشاء.</div>
+          </div>
+
+          <div class="slot">
+            <span class="time-badge">20:30</span>
+            <div>
+              <div class="slot-title">انطلاق سهرة نار المخيم.</div>
+              <ul class="sub-list">
+                <li>ألعاب تفاعلية وتعارف.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- اليوم الثاني -->
+      <section class="day-column day-green">
+        <div class="day-header">
+          <div class="day-header-text">
+            <div class="day-name">اليوم الثاني</div>
+            <div class="day-date">18/12/2026</div>
+          </div>
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="3" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+            <circle cx="8" cy="14" r="1" fill="#fff" />
+            <circle cx="12" cy="14" r="1" fill="#fff" />
+            <circle cx="16" cy="14" r="1" fill="#fff" />
+            <circle cx="8" cy="18" r="1" fill="#fff" />
+            <circle cx="12" cy="18" r="1" fill="#fff" />
+          </svg>
+        </div>
+
+        <div class="day-body">
+          <div class="slot">
+            <span class="time-badge">07:00</span>
+            <div class="slot-title">فطور الصباح.</div>
+          </div>
+
+          <div class="slot">
+            <span class="time-badge">08:30</span>
+            <div class="slot-title">تحية العلم بحضور ضيوف المخيم.</div>
+          </div>
+
+          <div class="slot">
+            <span class="time-badge">09:00</span>
+            <div class="slot-title">الإفتتاح الرسمي للمخيم تحت إشراف السيد والي قفصة.</div>
+          </div>
+
+          <div class="welcome-box">
+            <div class="welcome-heading">الكلمات الترحيبية:</div>
+            <div class="welcome-names">
+              السيد والي قفصة، ممثل الإدارة العامة للشباب،<br />
+              السيد المندوب الجهوي للشباب والرياضة بقفصة
+            </div>
+          </div>
+
+          <div class="slot">
+            <span class="time-badge">09:30</span>
+            <div class="slot-title">عرض رقمي حول الوقاية من حوادث "الفرزة بجهة قفصة".</div>
+          </div>
+
+          <div class="slot">
+            <span class="time-badge">10:00</span>
+            <div>
+              <div class="slot-title">انطلاق عملية بيضاء.</div>
+              <ul class="sub-list">
+                <li>حملة للتبرع بالدم.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="slot">
+            <span class="time-badge">11:00</span>
+            <div class="slot-title">انطلاق عمل الورشات التطبيقية.</div>
+          </div>
+
+          <div class="slot">
+            <span class="time-badge">13:00</span>
+            <div class="slot-title">غداء.</div>
+          </div>
+
+          <div class="slot">
+            <span class="time-badge">14:30</span>
+            <div class="slot-title">عودة لعمل الورشات.</div>
+          </div>
+
+          <div class="slot">
+            <span class="time-badge">17:00</span>
+            <div class="slot-title">استراحة شاي.</div>
+          </div>
+
+          <div class="slot">
+            <span class="time-badge">17:15</span>
+            <div class="slot-title">عودة لعمل الورشات.</div>
+          </div>
+
+          <div class="slot">
+            <span class="time-badge">19:00</span>
+            <div class="slot-title">عشاء.</div>
+          </div>
+
+          <div class="slot">
+            <span class="time-badge">20:30</span>
+            <div>
+              <div class="slot-title">سهرة تنشيطية.</div>
+              <ul class="sub-list">
+                <li>مواصلة عمل الورشات.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- اليوم الثالث -->
+      <section class="day-column day-blue">
+        <div class="day-header">
+          <div class="day-header-text">
+            <div class="day-name">اليوم الثالث</div>
+            <div class="day-date">19/12/2026</div>
+          </div>
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="3" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+            <circle cx="8" cy="14" r="1" fill="#fff" />
+            <circle cx="12" cy="14" r="1" fill="#fff" />
+            <circle cx="16" cy="14" r="1" fill="#fff" />
+            <circle cx="8" cy="18" r="1" fill="#fff" />
+            <circle cx="12" cy="18" r="1" fill="#fff" />
+          </svg>
+        </div>
+
+        <div class="day-body">
+          <div class="slot">
+            <span class="time-badge">06:00</span>
+            <div>
+              <div class="slot-title">خرجة سير على الأقدام</div>
+              <ul class="sub-list">
+                <li>زيارة فسقية "ماجل بوعلام".</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="slot">
+            <span class="time-badge">08:00</span>
+            <div class="slot-title">فطور الصباح.</div>
+          </div>
+
+          <div class="slot">
+            <span class="time-badge">09:00</span>
+            <div class="slot-title">انطلاق عمل الورشات.</div>
+          </div>
+
+          <div class="slot">
+            <span class="time-badge">10:30</span>
+            <div class="slot-title">استراحة قهوة.</div>
+          </div>
+
+          <div class="slot">
+            <span class="time-badge">10:45</span>
+            <div class="slot-title">عودة لعمل الورشات.</div>
+          </div>
+
+          <div class="slot">
+            <span class="time-badge">12:00</span>
+            <div class="slot-title">غداء.</div>
+          </div>
+
+          <div class="slot">
+            <span class="time-badge">13:00</span>
+            <div>
+              <div class="slot-title">الانطلاق نحو منطقة سند الجبل.</div>
+              <ul class="sub-list">
+                <li>زيارة المعصرة القديمة.</li>
+                <li>زيارة المغاور البربرية.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="slot">
+            <span class="time-badge">16:30</span>
+            <div class="slot-title">الانطلاق نحو دار الشباب الشبيبة.</div>
+          </div>
+
+          <div class="slot">
+            <span class="time-badge">17:00</span>
+            <div class="slot-title">عودة لعمل الورشات التطبيقية.</div>
+          </div>
+
+          <div class="slot">
+            <span class="time-badge">19:30</span>
+            <div class="slot-title">عشاء.</div>
+          </div>
+
+          <div class="slot">
+            <span class="time-badge">21:00</span>
+            <div>
+              <div class="slot-title">سهرة اختتام المخيم:</div>
+              <ul class="sub-list">
+                <li>تقييم أشغال المخيم.</li>
+                <li>الإعلان عن الفائزين في مسابقة "تطبيقتي".</li>
+                <li>تكريم المشاركين.</li>
+                <li>اختتام.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- اليوم الرابع + شعار الحملة -->
+      <section class="day-column day-purple">
+        <div class="day-header">
+          <div class="day-header-text">
+            <div class="day-name">اليوم الرابع</div>
+            <div class="day-date">20/12/2026</div>
+          </div>
+          <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="18" rx="3" />
+            <line x1="16" y1="2" x2="16" y2="6" />
+            <line x1="8" y1="2" x2="8" y2="6" />
+            <line x1="3" y1="10" x2="21" y2="10" />
+            <circle cx="8" cy="14" r="1" fill="#fff" />
+            <circle cx="12" cy="14" r="1" fill="#fff" />
+            <circle cx="16" cy="14" r="1" fill="#fff" />
+            <circle cx="8" cy="18" r="1" fill="#fff" />
+            <circle cx="12" cy="18" r="1" fill="#fff" />
+          </svg>
+        </div>
+
+        <div class="day-body">
+          <div class="slot">
+            <span class="time-badge">09:00</span>
+            <div class="slot-title">فطور الصباح ومغادرة.</div>
+          </div>
+        </div>
+      </section>
+      
+    </main>
+
+    <section class="sponsors-section" aria-labelledby="sponsors-title">
+      <h2 class="sponsors-title" id="sponsors-title">المساهمين</h2>
+      <ul class="sponsors-list">
+        <li>Khedher</li>
+        <li>Dhahri</li>
+        <li>Safa</li>
+        <li>Dahmani</li>
+      </ul>
+    </section>
+  </div>
+
+  <div class="bottom-scenery">
+    <svg viewBox="0 0 1440 132" width="100%" height="100%" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,132 L0,82 Q150,52 290,72 L420,132 Z" fill="#2c3540" />
+      <path d="M68,132 L175,70" stroke="#ffffff" stroke-width="4" stroke-dasharray="14 12" />
+      <g transform="translate(88, 66)">
+        <rect x="12" y="14" width="54" height="20" rx="8" fill="#ffffff" stroke="#1f2933" stroke-width="2" />
+        <path d="M22,14 L29,4 L49,4 L56,14 Z" fill="#e6f2ff" stroke="#1f2933" stroke-width="2" />
+        <rect x="16" y="21" width="10" height="5" rx="1.5" fill="#ffb703" />
+        <rect x="52" y="21" width="10" height="5" rx="1.5" fill="#ffb703" />
+        <circle cx="22" cy="34" r="6" fill="#111827" />
+        <circle cx="56" cy="34" r="6" fill="#111827" />
+      </g>
+    </svg>
+
+  </div>
+
+  <div class="safety-badges" aria-hidden="true">
+    <svg width="58" height="58" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <polygon points="32,6 60,55 4,55" fill="#ffffff" stroke="#d91c24" stroke-width="6" stroke-linejoin="round" />
+      <rect x="29.5" y="22" width="5" height="18" rx="2.5" fill="#111827" />
+      <circle cx="32" cy="46" r="3.2" fill="#111827" />
+    </svg>
+    <svg width="62" height="62" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="32" cy="32" r="29" fill="#0b3c78" stroke="#ffffff" stroke-width="3.5" />
+      <circle cx="34" cy="18" r="5" fill="#ffffff" />
+      <path d="M24,26 L36,26 L33,40 L45,44 L43,49 L27,44 L29,34 L22,34 Z" fill="#ffffff" />
+      <line x1="20" y1="22" x2="43" y2="47" stroke="#d91c24" stroke-width="4.5" stroke-linecap="round" />
+    </svg>
+  </div>
+  <script>
+    (() => {
+      const wrapper = document.querySelector('.poster-wrapper');
+      const desktopMedia = window.matchMedia('screen and (min-width: 900px)');
+
+      const fitPage = () => {
+        if (!desktopMedia.matches) {
+          wrapper.style.zoom = '';
+          document.body.classList.remove('screen-fit');
+          return;
+        }
+
+        document.body.classList.add('screen-fit');
+        wrapper.style.zoom = '1';
+
+        const availableWidth = document.documentElement.clientWidth - 24;
+        const availableHeight = window.innerHeight - 24;
+        const scale = Math.min(
+          availableWidth / wrapper.scrollWidth,
+          availableHeight / wrapper.scrollHeight
+        );
+
+        wrapper.style.zoom = String(scale);
+      };
+
+      window.addEventListener('resize', fitPage);
+      window.addEventListener('beforeprint', () => {
+        wrapper.style.zoom = '';
+        document.body.classList.remove('screen-fit');
+      });
+      window.addEventListener('afterprint', fitPage);
+      if (desktopMedia.addEventListener) {
+        desktopMedia.addEventListener('change', fitPage);
+      } else {
+        desktopMedia.addListener(fitPage);
+      }
+
+      fitPage();
+      if (document.fonts) {
+        document.fonts.ready.then(fitPage);
+      }
+    })();
+  </script>
+</body>
+</html>
