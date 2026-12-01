@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>دار الشباب الشبيبة - مخيم السلامة المرورية</title>
+  <title>دار الشباب الشبيبة - المخيم الوطني لسفراء السلامة الذكية</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -86,7 +86,7 @@
 
     .poster-header {
       display: grid;
-      grid-template-columns: 160px 1fr 290px;
+      grid-template-columns: 340px 1fr 290px;
       align-items: center;
       gap: 16px;
       margin-bottom: 18px;
@@ -138,11 +138,25 @@
     }
 
     .ministry-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
       text-align: center;
       color: #ffffff;
-      border-right: 2px solid rgba(255, 255, 255, 0.55);
       padding-right: 2px;
       line-height: 1.25;
+    }
+
+    .ministry-logo {
+      width: 65px;
+      height: 65px;
+      flex: 0 0 auto;
+      object-fit: contain;
+      border-radius: 50%;
+    }
+
+    .ministry-info {
+      min-width: 0;
     }
 
     .ministry-box .line-1 {
@@ -441,7 +455,7 @@
         grid-template-columns: repeat(2, minmax(0, 1fr));
       }
       .poster-header {
-        grid-template-columns: 120px 1fr 240px;
+        grid-template-columns: 220px 1fr 240px;
       }
     }
 
@@ -487,7 +501,7 @@
       }
 
       body.screen-fit .poster-header {
-        grid-template-columns: 190px 1fr 100px;
+        grid-template-columns: 340px 1fr 100px;
         gap: 8px;
         margin-bottom: 8px;
       }
@@ -644,7 +658,7 @@
       }
 
       .poster-header {
-        grid-template-columns: 190px 1fr 100px;
+        grid-template-columns: 340px 1fr 100px;
         gap: 8px;
         margin-bottom: 8px;
       }
@@ -797,20 +811,22 @@
   <div class="poster-wrapper">
     <header class="poster-header">
       <div class="ministry-box">
-        <div class="line-1">الجمهورية التونسية</div>
-        <div class="line-2">وزارة الشباب والرياضة</div>
-        <div class="line-3">المندوبية الجهوية للشباب والرياضة بقفصة</div>
+        <img class="ministry-logo" width="118" height="118" src="mini-logo.png" alt="شعار وزارة الشباب والرياضة" />
+        <div class="ministry-info">
+          <div class="line-1">الجمهورية التونسية</div>
+          <div class="line-2">وزارة الشباب والرياضة</div>
+          <div class="line-3">المندوبية الجهوية للشباب والرياضة بقفصة</div>
+        </div>
       </div>
-     
 
       <div class="main-title-block">
         <h1 class="main-title">دار الشباب الشبيبة</h1>
-        <h2 class="main-title">مخيم السلامة المرورية</h2>
+        <h2 class="main-title">المخيم الوطني لسفراء السلامة الذكية</h2>
         <div class="title-divider"><span></span></div>
       </div>
 
     <div class="emblem-box" aria-label="شعار المخيم">
-        <img src="logo.PNG" width="118" height="118" alt="شعار المخيم" />
+        <img src="ministry.png" width="118" height="118" alt="شعار المخيم" />
       </div>
     </header>
 
@@ -1110,16 +1126,19 @@
           </div>
         </div>
       </section>
-      
+
     </main>
 
     <section class="sponsors-section" aria-labelledby="sponsors-title">
       <h2 class="sponsors-title" id="sponsors-title">المساهمين</h2>
       <ul class="sponsors-list">
-        <li>Khedher</li>
-        <li>Dhahri</li>
-        <li>Safa</li>
-        <li>Dahmani</li>
+        <li>...</li>
+        <li>...</li>
+        <li>...</li>
+        <li>...</li>
+        <li>...</li>
+        <li>...</li>
+        <li>...</li>
       </ul>
     </section>
   </div>
