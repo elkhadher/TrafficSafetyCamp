@@ -216,6 +216,12 @@
       align-items: start;
     }
 
+    .campaign-slogan {
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: min(390px, 100%);
+    }
+
     .main-section-title {
       grid-column: 1 / -1;
       text-align: center;
@@ -259,19 +265,19 @@
     }
 
     .day-red .day-header {
-      background: linear-gradient(135deg, var(--red-accent), var(--red-dark));
+      background: linear-gradient(135deg, var(--purple-accent), var(--blue-dark));
     }
 
     .day-green .day-header {
-      background: linear-gradient(135deg, var(--green-accent), var(--green-dark));
+      background: linear-gradient(135deg, var(--purple-accent), var(--blue-dark));
     }
 
     .day-blue .day-header {
-      background: linear-gradient(135deg, var(--blue-accent), var(--blue-dark));
+      background: linear-gradient(135deg, var(--purple-accent), var(--blue-dark));
     }
 
     .day-purple .day-header {
-      background: linear-gradient(135deg, var(--purple-accent), var(--purple-dark));
+      background: linear-gradient(135deg, var(--purple-accent), var(--blue-dark));
     }
 
     .day-body {
@@ -300,9 +306,9 @@
       margin-top: 2px;
     }
 
-    .day-red .time-badge { background: var(--red-accent); }
-    .day-green .time-badge { background: var(--green-accent); }
-    .day-blue .time-badge { background: var(--blue-accent); }
+    .day-red .time-badge { background: var(--purple-accent); }
+    .day-green .time-badge { background: var(--purple-accent); }
+    .day-blue .time-badge { background: var(--purple-accent); }
     .day-purple .time-badge { background: var(--purple-accent); }
 
     .slot-title {
@@ -343,9 +349,6 @@
     .day-purple .sub-list li::before { color: var(--purple-accent); }
 
     .welcome-box {
-      background: #dcefd6;
-      border: 1.5px solid #9fd092;
-      border-radius: 14px;
       padding: 9px 10px;
       text-align: center;
       margin: 2px 0;
@@ -354,46 +357,60 @@
     .welcome-box .welcome-heading {
       font-size: 0.95rem;
       font-weight: 900;
-      color: #125820;
+      color: var(--text-main);
       margin-bottom: 3px;
     }
 
     .welcome-box .welcome-names {
       font-size: 0.82rem;
       font-weight: 700;
-      color: #183d20;
+      color: var(--text-main);
       line-height: 1.4;
     }
 
     .campaign-bubble-card {
-      margin-top: 14px;
-      background: #ffffff;
-      border: 4px solid #1677c9;
-      border-radius: 26px;
-      padding: 18px 14px;
+      margin-top: 20px;
+      background: linear-gradient(135deg, #0d4e8a, #0b3f70);
+      border: 1px solid var(--blue-accent);
+      border-right: 6px solid var(--red-accent);
+      border-radius: 22px;
+      padding: 22px 24px 20px;
       text-align: center;
-      box-shadow: 0 10px 24px rgba(11, 56, 102, 0.16);
+      box-shadow: 0 12px 28px rgba(3, 18, 38, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.18);
       position: relative;
     }
 
     .campaign-bubble-card::after {
       content: "";
       position: absolute;
-      bottom: -16px;
-      left: 28px;
-      width: 28px;
-      height: 28px;
-      background: #ffffff;
-      border-right: 4px solid #1677c9;
-      border-bottom: 4px solid #1677c9;
-      transform: rotate(45deg);
+      bottom: -15px;
+      left: 34px;
+      width: 26px;
+      height: 17px;
+      background: #0b3f70;
+      clip-path: polygon(0 0, 100% 0, 0 100%);
+      filter: drop-shadow(0 3px 1px rgba(3, 18, 38, 0.25));
+    }
+
+    .campaign-slogan-label {
+      display: inline-block;
+      margin-bottom: 7px;
+      padding: 2px 13px;
+      border-radius: 999px;
+      background: var(--red-accent);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      line-height: 1.5;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.22);
     }
 
     .bubble-line-1 {
       font-size: 1.55rem;
       font-weight: 900;
-      color: #0b4b88;
+      color: #ffffff;
       line-height: 1.25;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.24);
     }
 
     .bubble-line-2 {
@@ -406,9 +423,10 @@
     .bubble-line-3 {
       font-size: 1.72rem;
       font-weight: 900;
-      color: var(--red-accent);
+      color:var(--red-accent);
       line-height: 1.25;
-      margin-top: 2px;
+      margin-top: 4px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.28);
     }
 
     .bottom-scenery {
@@ -487,7 +505,7 @@
       gap: 10px;
       z-index: 6;
     }
-
+   
     @media (max-width: 1180px) {
       .days-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -629,10 +647,21 @@
       }
 
       body.screen-fit .campaign-bubble-card {
-        margin-top: 7px;
-        padding: 8px;
+        margin: 231px 276px 4px -786px;
+        padding: 12px 10px 9px;
         border-width: 2px;
-        border-radius: 12px;
+        border-radius: 14px;
+        position: absolute;
+      }
+
+      body.screen-fit .campaign-slogan {
+        width: 320px;
+      }
+
+      body.screen-fit .campaign-slogan-label {
+        margin-bottom: 3px;
+        padding: 1px 9px;
+        font-size: 0.68rem;
       }
 
       body.screen-fit .campaign-bubble-card::after {
@@ -812,10 +841,16 @@
 
       .campaign-bubble-card {
         margin-top: 7px;
-        padding: 8px;
+        padding: 12px 10px 9px;
         border-width: 2px;
         border-radius: 12px;
         box-shadow: none;
+      }
+
+      .campaign-slogan-label {
+        margin-bottom: 3px;
+        padding: 1px 9px;
+        font-size: 0.68rem;
       }
 
       .campaign-bubble-card::after {
@@ -884,7 +919,7 @@
 
     <main class="days-grid">
       <div class="main-section-title">
-        <h2 class="main-title">المخيم الوطني لسفراء السلامة الذكية افق 2035</h2>
+        <h2 class="main-title">المخيم الوطني لسفراء السلامة الذكية  2035</h2>
         <div class="title-divider"><span></span></div>
       </div>
 
@@ -1179,10 +1214,15 @@
         <div class="day-body">
           <div class="slot">
             <span class="time-badge">09:00</span>
-            <div class="slot-title">فطور الصباح ومغادرة.</div>
+            <div class="slot-title">فطور الصباح والمغادرة.</div>
           </div>
         </div>
       </section>
+
+      <div class="campaign-bubble-card campaign-slogan">
+        <div class="bubble-line-1">بلمسة زر...طرقاتنا</div>
+        <div class="bubble-line-3">بلا حوادث</div>
+      </div>
 
     </main>
 

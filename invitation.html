@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#073b63" />
+  <title>دعوة - المخيم الوطني لسفراء السلامة الذكية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #07395f;
+      --blue: #0b5b91;
+      --red: #d91c24;
+      --gold: #e5bf68;
+      --ink: #12324b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      overflow-x: hidden;
+      color: #ffffff;
+      font-family: "Cairo", sans-serif;
+      background:
+        radial-gradient(ellipse at 50% 45%, rgba(12, 118, 175, 0.34), transparent 46%),
+        linear-gradient(140deg, #041f39, #0b4b76 52%, #062944);
+    }
+
+    .invitation-poster {
+      position: relative;
+      isolation: isolate;
+      width: min(1380px, 100%);
+      aspect-ratio: 16 / 9;
+      min-height: 620px;
+      overflow: hidden;
+      background: linear-gradient(130deg, rgba(6, 52, 84, 0.38), rgba(11, 79, 122, 0.32) 54%, rgba(6, 45, 77, 0.42)), url(remove-every-piece.jpg) right center / 140% auto no-repeat;
+      box-shadow: 0 28px 75px rgba(0, 0, 0, 0.44);
+    }
+
+    .invitation-poster::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      opacity: 0.42;
+      background-image:
+        radial-gradient(circle at 22% 30%, rgba(61, 190, 245, 0.32), transparent 2px),
+        radial-gradient(circle at 75% 62%, rgba(61, 190, 245, 0.3), transparent 2px),
+        linear-gradient(rgba(139, 218, 255, 0.075) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(139, 218, 255, 0.075) 1px, transparent 1px);
+      background-size: 170px 145px, 210px 180px, 42px 42px, 42px 42px;
+    }
+
+    .corner-ribbon {
+      position: absolute;
+      z-index: -1;
+      width: 43%;
+      height: 18%;
+      opacity: 0.95;
+      pointer-events: none;
+      background: linear-gradient(165deg, #ffffff 0 16%, #117eb7 16% 36%, #d91c24 36% 54%, transparent 54%);
+      clip-path: polygon(0 0, 100% 0, 76% 100%, 0 58%);
+    }
+
+    .corner-ribbon-top {
+      top: 0;
+      left: 0;
+    }
+
+    .corner-ribbon-bottom {
+      right: 0;
+      bottom: 0;
+      transform: rotate(180deg);
+    }
+
+    .poster-content {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-rows: auto 1fr;
+      gap: clamp(14px, 2vw, 25px);
+      width: 100%;
+      height: 100%;
+      padding: clamp(22px, 3vw, 40px);
+    }
+
+    .poster-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1fr);
+      align-items: center;
+      gap: 18px;
+    }
+
+    .officials {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #ffffff;
+      text-align: center;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.38);
+    }
+
+    .officials img {
+      width: 56px;
+      height: 62px;
+      flex: 0 0 auto;
+      object-fit: cover;
+      padding: 3px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.94);
+    }
+
+    .officials p {
+      font-size: clamp(0.68rem, 0.95vw, 0.9rem);
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .poster-title {
+      text-align: center;
+    }
+
+    .poster-title h1 {
+      color: #e8f7ff;
+      font-size: clamp(2rem, 4vw, 3.8rem);
+      font-weight: 900;
+      line-height: 1.2;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.52), 0 0 22px rgba(95, 205, 255, 0.35);
+    }
+
+    .poster-title span {
+      display: block;
+      width: min(210px, 75%);
+      height: 3px;
+      margin: 9px auto 0;
+      border-radius: 99px;
+      background: linear-gradient(90deg, transparent, #ffffff, var(--gold), transparent);
+    }
+
+    .camp-logo {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .camp-logo img {
+      width: clamp(66px, 7vw, 92px);
+      aspect-ratio: 1;
+      object-fit: cover;
+      border: 3px solid rgba(255, 255, 255, 0.88);
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+    }
+
+    .invitation-layout {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-rows: minmax(0, 1fr) auto;
+      align-items: stretch;
+      gap: clamp(18px, 2.5vw, 34px);
+      min-height: 0;
+    }
+
+    .invitation-column {
+      grid-column: 1;
+      grid-row: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .recipient-line {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      min-height: 36px;
+      color: #ffffff;
+      font-size: clamp(1rem, 1.45vw, 1.4rem);
+      font-weight: 800;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.38);
+    }
+
+    .recipient-fill {
+      flex: 1;
+      min-width: 45px;
+      height: 1.4em;
+      border-bottom: 2px dotted rgba(255, 255, 255, 0.82);
+    }
+
+    .message-card {
+      display: flex;
+      flex: 0 0 auto;
+      flex-direction: column;
+      justify-content: center;
+      gap: 8px;
+      aspect-ratio: 1.55;
+      padding: clamp(16px, 2vw, 28px);
+      border: 1px solid #0b4b76;
+      border-radius: 20px;
+      color: var(--ink);
+      text-align: center;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.24), inset 0 1px 0 #0b4b76;
+    }
+
+    .message-intro {
+      color: #e6eaed;
+      font-size: clamp(0.86rem, 1.2vw, 1.14rem);
+      font-weight: 700;
+    }
+
+    .message-card h2 {
+      color: #e6eaed;
+      font-size: clamp(1.35rem, 2.25vw, 2.25rem);
+      font-weight: 900;
+      line-height: 1.3;
+    }
+
+    .message-description {
+      max-width: 620px;
+      margin-inline: auto;
+      color: #e6eaed;
+      font-size: clamp(0.86rem, 1.22vw, 1.15rem);
+      font-weight: 700;
+      line-height: 1.55;
+    }
+
+    .slogan-label {
+      margin-top: 2px;
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .slogan-band {
+      padding: 6px 14px;
+      color: #ffffff;
+      font-size: clamp(0.98rem, 1.55vw, 1.45rem);
+      font-weight: 900;
+      line-height: 1.4;
+      background: linear-gradient(90deg, #b81520, #e32932 50%, #b81520);
+      clip-path: polygon(0 0, 100% 0, 96% 50%, 100% 100%, 0 100%, 4% 50%);
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+    }
+
+    .facts-grid {
+      grid-column: 1 / -1;
+      grid-row: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      width: min(80%, 900px);
+      justify-self: center;
+      gap: 12px;
+      direction: ltr;
+    }
+
+    .fact-card {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      padding: 10px 13px;
+      border-right: 4px solid var(--gold);
+      border-radius: 13px;
+      color: var(--ink);
+      direction: rtl;
+      background: rgba(255, 255, 255, 0.96);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .fact-icon {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      flex: 0 0 auto;
+      place-items: center;
+      border-radius: 12px;
+      color: #ffffff;
+      background: #0b5b91;
+    }
+
+    .fact-icon svg {
+      width: 25px;
+      height: 25px;
+    }
+
+    .fact-copy {
+      min-width: 0;
+    }
+
+    .fact-copy h3 {
+      color: #536d7e;
+      font-size: 0.83rem;
+      font-weight: 800;
+    }
+
+    .fact-copy p {
+      color: #153f5e;
+      font-size: clamp(0.78rem, 1vw, 0.95rem);
+      font-weight: 900;
+      line-height: 1.35;
+      white-space: normal;
+    }
+
+    .collage-frame {
+      grid-column: 2;
+      grid-row: 1;
+      align-self: start;
+      width: 100%;
+      aspect-ratio: 1.55;
+      padding: 5px;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      border-radius: 20px;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 18px 34px rgba(0, 0, 0, 0.35);
+      margin-top: 48px;
+    }
+
+    .collage-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border-radius: 13px;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        display: block;
+        padding: 0;
+      }
+
+      .invitation-poster {
+        width: 100%;
+        min-height: 100vh;
+        aspect-ratio: auto;
+        border: 0;
+        border-radius: 0;
+      }
+
+      .poster-content {
+        min-height: 100vh;
+        gap: 24px;
+        padding: 24px clamp(16px, 4vw, 32px);
+      }
+
+      .poster-header {
+        grid-template-columns: 72px 1fr;
+        grid-template-areas:
+          "logo title"
+          "officials officials";
+        gap: 12px;
+      }
+
+      .camp-logo {
+        grid-area: logo;
+        justify-content: center;
+      }
+
+      .poster-title {
+        grid-area: title;
+      }
+
+      .poster-title h1 {
+        font-size: clamp(1.8rem, 7vw, 3rem);
+      }
+
+      .officials {
+        grid-area: officials;
+        justify-content: center;
+      }
+
+      .officials p {
+        font-size: 0.82rem;
+      }
+
+      .invitation-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto;
+        gap: 22px;
+      }
+
+      .invitation-column {
+        grid-column: 1;
+        grid-row: 1;
+        gap: 12px;
+      }
+
+      .recipient-line {
+        font-size: 1.05rem;
+      }
+
+      .message-card {
+        aspect-ratio: auto;
+        min-height: 270px;
+      }
+
+      .message-card h2 {
+        font-size: clamp(1.5rem, 5vw, 2rem);
+      }
+
+      .message-description {
+        font-size: 0.95rem;
+      }
+
+      .slogan-band {
+        font-size: 1.1rem;
+      }
+
+      .collage-frame {
+        grid-column: 1;
+        grid-row: 3;
+        width: min(620px, 100%);
+        justify-self: center;
+        margin-top: 0;
+      }
+
+      .facts-grid {
+        grid-column: 1;
+        grid-row: 2;
+        width: 100%;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .poster-content {
+        gap: 18px;
+        padding: 18px 14px 26px;
+      }
+
+      .poster-header {
+        grid-template-columns: 58px 1fr;
+      }
+
+      .camp-logo img {
+        width: 58px;
+        border-width: 2px;
+      }
+
+      .officials img {
+        width: 47px;
+        height: 52px;
+      }
+
+      .officials p {
+        font-size: 0.72rem;
+      }
+
+      .message-card {
+        aspect-ratio: auto;
+        min-height: 260px;
+        padding: 17px 13px;
+      }
+
+      .message-intro {
+        font-size: 0.82rem;
+      }
+
+      .message-card h2 {
+        font-size: 1.42rem;
+      }
+
+      .message-description {
+        font-size: 0.83rem;
+      }
+
+      .facts-grid {
+        grid-template-columns: 1fr;
+        direction: rtl;
+      }
+
+      .fact-card {
+        padding: 9px 12px;
+      }
+
+      .fact-copy p {
+        white-space: normal;
+      }
+
+      .corner-ribbon {
+        width: 65%;
+        height: 10%;
+      }
+    }
+
+    @page {
+      size: A4 landscape;
+      margin: 0;
+    }
+
+    @media print {
+      html,
+      body {
+        width: 297mm;
+        height: 210mm;
+        min-height: 0;
+        padding: 21.5mm 0;
+        overflow: hidden;
+        background: #07395f;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+
+      .invitation-poster {
+        width: 297mm;
+        height: 167mm;
+        min-height: 0;
+        aspect-ratio: auto;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .poster-content {
+        padding: 8mm;
+        gap: 5mm;
+      }
+
+      .poster-header {
+        gap: 4mm;
+      }
+
+      .invitation-layout {
+        gap: 7mm;
+      }
+
+      .message-card {
+        padding: 5mm;
+      }
+
+      .fact-card {
+        padding: 2.5mm;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="invitation-poster">
+    <div class="corner-ribbon corner-ribbon-top" aria-hidden="true"></div>
+    <div class="corner-ribbon corner-ribbon-bottom" aria-hidden="true"></div>
+
+    <div class="poster-content">
+      <header class="poster-header">
+        <div class="officials">
+          <img src="mini-logo.png" alt="شعار وزارة الشباب والرياضة" />
+          <p>
+            الجمهورية التونسية<br />
+            وزارة الشباب والرياضة<br />
+            المندوبية الجهوية للشباب والرياضة بقفصة
+          </p>
+        </div>
+
+        <div class="poster-title">
+          <h1>استضافة</h1>
+          <span aria-hidden="true"></span>
+        </div>
+
+        <div class="camp-logo">
+          <img src="chabiba.png" alt="شعار دار الشباب الشبيبة" />
+        </div>
+      </header>
+
+      <section class="invitation-layout" aria-label="تفاصيل الدعوة">
+        <div class="invitation-column">
+          <div class="recipient-line">
+            <span>إلى السيد(ة):</span>
+            <span class="recipient-fill" aria-hidden="true"></span>
+          </div>
+
+          <article class="message-card">
+            <p class="message-intro">تتشرف دار الشباب الشبيبة بدعوتكم للمشاركة في</p>
+            <h2>المخيم الوطني لسفراء السلامة الذكية 2035</h2>
+            <p class="message-description">
+              الهادف إلى تمكين الشباب من توظيف آليات السلامة الرقمية عند استعمال الطريق
+            </p>
+            <p class="slogan-label">تحت شعار:</p>
+            <p class="slogan-band">« بلمسة زر...طرقاتنا بلا حوادث »</p>
+          </article>
+
+        </div>
+
+        <figure class="collage-frame">
+          <img src="invitation-collage.jpg" alt="صور توعوية عن السلامة المرورية" />
+        </figure>
+
+        <div class="facts-grid">
+          <section class="fact-card" aria-label="مكان المخيم">
+            <span class="fact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                <circle cx="12" cy="10" r="2.5" />
+              </svg>
+            </span>
+            <div class="fact-copy">
+              <h3>المكان</h3>
+              <p>دار الشباب الشبيبة</p>
+            </div>
+          </section>
+
+          <section class="fact-card" aria-label="موعد المخيم">
+            <span class="fact-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="5" width="18" height="16" rx="2" />
+                <path d="M16 3v4M8 3v4M3 10h18" />
+                <path d="m9 15 2 2 4-4" />
+              </svg>
+            </span>
+            <div class="fact-copy">
+              <h3>الموعد</h3>
+              <p>من 17 إلى 20 ديسمبر 2026</p>
+            </div>
+          </section>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
